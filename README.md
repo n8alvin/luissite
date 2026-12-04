@@ -31,14 +31,20 @@ La liste se modifie dans `public/index.html`, bloc `const channels = [...]`.
 
 ## Déployer
 
-### Option A : automatiquement depuis GitHub (recommandé)
+### Sans rien installer (PC sans droits administrateur) : Cloudflare Pages
+
+Glisser-déposer un zip dans le navigateur : voir [`cloudflare-pages/LISEZ-MOI.md`](cloudflare-pages/LISEZ-MOI.md).
+Le zip contient le contenu de `public/` plus `cloudflare-pages/_worker.js` et `_routes.json`,
+tous à la racine du zip (à côté de `index.html`).
+
+### Option A : automatiquement depuis GitHub (Workers)
 
 1. Tableau de bord Cloudflare → **Workers & Pages** → ouvrir le Worker **round-firefly-b1bf**.
 2. **Settings → Builds → Connect** → choisir le dépôt GitHub `luissite` et la branche `main`.
 3. Commande de build : laisser vide. Commande de déploiement : `npx wrangler deploy`.
 4. Enregistrer. Chaque modification poussée sur `main` met le site à jour tout seul.
 
-### Option B : depuis un ordinateur
+### Option B : depuis un ordinateur avec Node.js (Workers)
 
 Il faut Node.js (https://nodejs.org, version LTS), puis, dans ce dossier :
 
