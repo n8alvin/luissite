@@ -328,9 +328,14 @@ const frame = document.getElementById('tv-screen');
 const video = document.getElementById('tv-video');
 const titleEl = document.getElementById('channel-title');
 const bar = document.getElementById('channels');
+const noSignalMsg = screenEl.querySelector('.no-signal span');
+let current = -1, retried = false;
 
 function setChannel(i) {
   const c = channels[i];
+  current = i;
+  retried = false;
+  noSignalMsg.textContent = 'Vidéo à ajouter pour cette chaîne';
   titleEl.textContent = c.title;
   video.pause();
   video.style.display = 'none';
@@ -364,9 +369,15 @@ channels.forEach((c, i) => {
   bar.appendChild(b);
 });
 video.addEventListener('error', () => {
-  if (!video.getAttribute('src')) return;
+  const c = channels[current];
+  // Erreur venant d'une chaîne qu'on a déjà quittée : on l'ignore.
+  if (!c || !c.file || !video.getAttribute('src') || !video.currentSrc.endsWith(c.file)) return;
+  // Coupure réseau passagère : on réessaie une fois avant d'afficher l'erreur.
+  if (!retried) { retried = true; video.load(); return; }
+  const code = video.error ? video.error.code : 0;
+  const raisons = { 1: 'chargement interrompu', 2: 'problème réseau', 3: 'fichier illisible', 4: 'fichier introuvable ou format non pris en charge' };
   screenEl.classList.add('empty');
-  screenEl.querySelector('.no-signal span').textContent = 'Vidéo introuvable : vérifiez que le dossier "videos" est bien à côté de index.html';
+  noSignalMsg.textContent = 'Vidéo indisponible (' + (raisons[code] || 'erreur inconnue') + ', code ' + code + ') : ' + c.file;
 });
 setChannel(0);
 
