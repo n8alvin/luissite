@@ -164,7 +164,7 @@ footer{background:#0a0b0e;text-align:center;padding:40px 20px;margin-top:60px;bo
 <main id="main">
 <div id="top"></div>
 <section class="hero" style="margin-top:40px">
-  <img class="hero-logo" src="images/logo-se7image-blanc.png" alt="Logo se7image prod : captation et réalisation audiovisuelle" width="1000" height="343">
+  <img class="hero-logo" src="images/logo-se7image-blanc.png?v=2" alt="Logo se7image prod : captation et réalisation audiovisuelle" width="1000" height="343">
   <h1>Technicien des métiers de l’image et du son</h1>
   <p>Captation vidéo, prise de son, régie live et post-production pour vos projets audiovisuels.</p>
 
@@ -177,7 +177,7 @@ footer{background:#0a0b0e;text-align:center;padding:40px 20px;margin-top:60px;bo
     <div class="video-wrapper empty" id="screen">
       <iframe id="tv-screen" title="Lecteur vidéo de démonstration" allowfullscreen loading="lazy"
         allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"></iframe>
-      <video id="tv-video" controls playsinline preload="metadata" poster="images/demo-poster.jpg" title="Vidéo de démonstration"></video>
+      <video id="tv-video" controls playsinline preload="metadata" poster="images/demo-poster.jpg?v=2" title="Vidéo de démonstration"></video>
       <div class="no-signal"><strong>PAS DE SIGNAL</strong><span>Vidéo à ajouter pour cette chaîne</span></div>
     </div>
     <div class="channel-selector" id="channels"></div>
@@ -199,7 +199,7 @@ footer{background:#0a0b0e;text-align:center;padding:40px 20px;margin-top:60px;bo
 <section id="apropos">
   <div class="about">
     <div class="portrait">
-      <img src="images/portrait.jpg" width="900" height="1200" loading="lazy" alt="Le technicien en régie devant ses moniteurs pendant une captation de concert">
+      <img src="images/portrait.jpg?v=2" width="900" height="1200" loading="lazy" alt="Le technicien en régie devant ses moniteurs pendant une captation de concert">
     </div>
     <div>
       <h2>À propos</h2>
@@ -244,9 +244,9 @@ footer{background:#0a0b0e;text-align:center;padding:40px 20px;margin-top:60px;bo
   <h2>Galerie</h2>
   <p class="lead">Coulisses, tournages et installations.</p>
   <div class="gallery">
-    <figure><button type="button" data-full="images/galerie-regie.jpg" aria-label="Agrandir : régie mobile multi-caméras"><img src="images/galerie-regie.jpg" alt="Régie mobile multi-caméras : trois smartphones en caméras, tablette de mixage vidéo et console Roland AeroCaster" loading="lazy" style="object-position:50% 4%"></button><figcaption>Régie mobile multi-caméras</figcaption></figure>
-    <figure><button type="button" data-full="images/galerie-interview.jpg" aria-label="Agrandir : tournage d’une interview"><img src="images/galerie-interview.jpg" alt="Tournage d’une interview en extérieur avec une caméra d’épaule" loading="lazy"></button><figcaption>Tournage d’une interview · Photo : Mario Cantarinha</figcaption></figure>
-    <figure><button type="button" data-full="images/galerie-micros.jpg" aria-label="Agrandir : micros HF"><img src="images/galerie-micros.jpg" alt="Valise de récepteurs HF avec micros-cravates et micros main" loading="lazy" style="object-position:50% 55%"></button><figcaption>Micros HF : cravates et micros main</figcaption></figure>
+    <figure><button type="button" data-full="images/galerie-regie.jpg?v=2" aria-label="Agrandir : régie mobile multi-caméras"><img src="images/galerie-regie.jpg?v=2" alt="Régie mobile multi-caméras : trois smartphones en caméras, tablette de mixage vidéo et console Roland AeroCaster" loading="lazy" style="object-position:50% 4%"></button><figcaption>Régie mobile multi-caméras</figcaption></figure>
+    <figure><button type="button" data-full="images/galerie-interview.jpg?v=2" aria-label="Agrandir : tournage d’une interview"><img src="images/galerie-interview.jpg?v=2" alt="Tournage d’une interview en extérieur avec une caméra d’épaule" loading="lazy"></button><figcaption>Tournage d’une interview · Photo : Mario Cantarinha</figcaption></figure>
+    <figure><button type="button" data-full="images/galerie-micros.jpg?v=2" aria-label="Agrandir : micros HF"><img src="images/galerie-micros.jpg?v=2" alt="Valise de récepteurs HF avec micros-cravates et micros main" loading="lazy" style="object-position:50% 55%"></button><figcaption>Micros HF : cravates et micros main</figcaption></figure>
   </div>
   <dialog id="lightbox" aria-label="Photo agrandie"><img alt=""></dialog>
 </section>
@@ -314,12 +314,12 @@ footer{background:#0a0b0e;text-align:center;padding:40px 20px;margin-top:60px;bo
      La chaîne « CH 07 : Live » n’apparaît que si cette adresse est renseignée.
      À chaque nouveau direct, remplacez l’adresse par celle du nouveau direct. */
 const channels = [
-  { file: 'videos/demo.mp4', poster: 'images/demo-poster.jpg', title: 'CH 01 - BANDE DÉMO GÉNÉRALE', label: 'CH 01 : Bande démo' },
-  { file: 'videos/condor.mp4', poster: 'images/condor-poster.jpg', title: 'CH 02 - CLIP MUSICAL', label: 'CH 02 : Clip musical' },
-  { file: 'videos/mara-pedro.mp4', poster: 'images/mara-pedro-poster.jpg', title: 'CH 03 - MARA & PEDRO : FADO SORRISO', label: 'CH 03 : Mara & Pedro' },
-  { file: 'videos/elena-correia.mp4', poster: 'images/elena-correia-poster.jpg', title: 'CH 04 - ELENA CORREIA : EU DIGO ADEUS', label: 'CH 04 : Elena Correia' },
-  { file: 'videos/lusibanda.mp4', poster: 'images/lusibanda-poster.jpg', title: 'CH 05 - LUSIBANDA : FÊTE À NEUNEU', label: 'CH 05 : Lusibanda' },
-  { file: 'videos/hugo-manuel.mp4', poster: 'images/hugo-manuel-poster.jpg', title: 'CH 06 - HUGO MANUEL', label: 'CH 06 : Hugo Manuel' },
+  { file: 'videos/demo.mp4?v=2', poster: 'images/demo-poster.jpg?v=2', title: 'CH 01 - BANDE DÉMO GÉNÉRALE', label: 'CH 01 : Bande démo' },
+  { file: 'videos/condor.mp4?v=2', poster: 'images/condor-poster.jpg?v=2', title: 'CH 02 - CLIP MUSICAL', label: 'CH 02 : Clip musical' },
+  { file: 'videos/mara-pedro.mp4?v=2', poster: 'images/mara-pedro-poster.jpg?v=2', title: 'CH 03 - MARA & PEDRO : FADO SORRISO', label: 'CH 03 : Mara & Pedro' },
+  { file: 'videos/elena-correia.mp4?v=2', poster: 'images/elena-correia-poster.jpg?v=2', title: 'CH 04 - ELENA CORREIA : EU DIGO ADEUS', label: 'CH 04 : Elena Correia' },
+  { file: 'videos/lusibanda.mp4?v=2', poster: 'images/lusibanda-poster.jpg?v=2', title: 'CH 05 - LUSIBANDA : FÊTE À NEUNEU', label: 'CH 05 : Lusibanda' },
+  { file: 'videos/hugo-manuel.mp4?v=2', poster: 'images/hugo-manuel-poster.jpg?v=2', title: 'CH 06 - HUGO MANUEL', label: 'CH 06 : Hugo Manuel' },
   { fb: '', title: 'CH 07 - EN DIRECT', label: '🔴 CH 07 : Live' }
 ];
 
